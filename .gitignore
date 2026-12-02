@@ -1,0 +1,43 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+
+# NuGet packages (restored on build)
+packages/
+*.nupkg
+
+# Node
+node_modules/
+package-lock.json
+package.json
+
+# Third-party API (cloned separately, see README)
+hianime-API/
+
+# Local media (too large / not ours to redistribute)
+AniDex/Content/Videos/
+
+# User-uploaded profile pictures (keep the built-in avatars)
+AniDex/Content/Images/Profiles/*
+!AniDex/Content/Images/Profiles/default.png
+!AniDex/Content/Images/Profiles/alice.png
+!AniDex/Content/Images/Profiles/anby.png
+!AniDex/Content/Images/Profiles/billy.png
+!AniDex/Content/Images/Profiles/miyabi.png
+!AniDex/Content/Images/Profiles/nicole.png
+!AniDex/Content/Images/Profiles/vivian.png
+!AniDex/Content/Images/Profiles/yuzuha.png
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store

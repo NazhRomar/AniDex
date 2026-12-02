@@ -1,0 +1,95 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <link href="~/Content/Overrides/styles.css" rel="stylesheet" />
+    <link href="~/Content/Overrides/components.css" rel="stylesheet" />
+    <link href="~/Content/Overrides/typography.css" rel="stylesheet" />
+    <link href="~/Content/Overrides/common.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+
+</head>
+
+<body ng-app="AniDex" ng-controller="AniDexController" class="d-flex flex-column min-vh-100" ng-init="checkApiStatus()">
+    <header class="sticky-top" style="background-color: hsla(227, 58%, 31%, 0.85); backdrop-filter: blur(5px);">
+        <nav class="navbar navbar-expand-lg px-3">
+            <div class="container-fluid d-flex align-items-center">
+                <div>
+                    <a class="navbar-brand text-white fw-bold m-0" href="@Url.Action("MainPage", "AniDex")">
+                        <img src="~/Content/Images/AniDex-logo.png" class="d-block" style="height:40px;" />
+                    </a>
+                </div>
+
+                <div class="me-auto ps-5">
+                    <ul class="navbar-nav d-flex flex-row mb-0 dm-sans gap-3">
+                        <li class="nav-item">
+                            <a class="nav-link text-white @(ViewBag.Title == "Seasonal" ? "active" : "")"
+                               href="@Url.Action("SeasonalPage", "AniDex")">Seasonal</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white @(ViewBag.Title == "Top" ? "active" : "")"
+                               href="@Url.Action("TopPage", "AniDex")">Top</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white @(ViewBag.Title == "Latest" ? "active" : "")"
+                               href="@Url.Action("LatestPage", "AniDex")">Latest</a>
+                        </li>
+                        <li class="nav-item">
+                            <a style="font-style: italic; opacity: 0.1" class="nav-link text-white @(ViewBag.Title == "Test" ? "cx-navbar-item-active" : "")"
+                               href="@Url.Action("home", "AniDex")">Test</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <form class="d-flex me-4" role="search" style="width: 300px"
+                      ng-submit="performSearch()">
+                    <input class="form-control rounded-1"
+                           type="search"
+                           placeholder="Search..."
+                           aria-label="Search"
+                           ng-model="searchInput">
+                </form>
+                <div>
+                    <a class="btn btn-outline-light cx-anidex-secondary rounded-1 px-4" href="@Url.Action("LoginPage", "AniDex")">
+                        Login
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="flex-grow-1">
+        @RenderBody()
+    </div>
+
+    <footer class="dm-sans text-white py-3 w-100">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-4"></div>
+                <div class="col-4 text-center">
+                    NzhRmr
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/Scripts/jquery-3.7.0.js"></script>
+    <script src="~/Scripts/bootstrap.js"></script>
+    <script src="~/Scripts/angular.js"></script>
+    <script src="~/Scripts/AngMgaEwan/Module.js"></script>
+    <script src="~/Scripts/AngMgaEwan/Service.js"></script>
+    <script src="~/Scripts/AngMgaEwan/Controller.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+
+</body>
+</html>

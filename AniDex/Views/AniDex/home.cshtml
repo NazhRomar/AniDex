@@ -1,0 +1,172 @@
+﻿    @{
+        Layout = "~/Views/Shared/_testLayout.cshtml";
+    }
+    <style>
+        .cx-anime-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            width: 170px;
+            background-color: hsla(0, 0%, 50%, 0.1);
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(8px);
+        }
+
+            .cx-anime-card:hover {
+                transform: scale(1.05);
+            }
+
+        /*test*/
+        .swiper {
+            width: 100%;
+            overflow: hidden; /* ensures extra cards are cut off cleanly */
+        }
+
+        .swiper-wrapper {
+            display: flex;
+            width: 100%;
+        }
+
+        .swiper-slide {
+            width: 170px;
+            flex-shrink: 0;
+            margin-right: 15px; /* same as spaceBetween */
+            box-sizing: border-box;
+        }
+        /*test end*/
+        .cx-test-swiper {
+            padding: 0 9px 24px 9px; /* Added 9px left/right padding */
+            overflow: hidden;
+            box-sizing: border-box; /* Good practice with padding */
+        }
+
+    .swiper-slide {
+        width: 170px; 
+        flex-shrink: 0;
+        margin-right: 15px; 
+        box-sizing: border-box;
+    }
+
+        .test-swiper-next,
+        .test-swiper-prev {
+            all: unset;
+            position: absolute;
+            top: 40%;
+            transform: translateY(-50%) scale(1);
+            width: 27px;
+            height: 100px;
+            cursor: pointer;
+            background-color: hsl(227, 57%, 29%);
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            border-radius: 4px;
+        }
+
+            .test-swiper-next:hover,
+            .test-swiper-prev:hover {
+                background-color: hsl(227, 57%, 39%);
+                transform: translateY(-50%) scale(1.03);
+            }
+
+        .test-swiper-next {
+            right: clamp(-30px, -3vw, -50px);
+        }
+
+        .test-swiper-prev {
+            left: -30px;
+        }
+
+        .test-swiper-next, .test-swiper-prev {
+            top: 50%;
+            transform: translateY(-50%) scale(1);
+        }
+
+        .swiper-disabled {
+            opacity: 0.1;
+            cursor: auto;
+            pointer-events: none;
+        }
+
+    /*    .carousel-container {
+            max-width: 100%;
+        }
+
+        @@media (min-width: 992px) {
+            .carousel-container {
+                max-width: 925px;
+            }
+        }*/
+
+    </style>
+
+    @*Bug: Responsiveness slightly broken in view width due to bootstrap container breakpoints :)*@
+    @*Proposal: JUST DO DIFFERENT LAYOUT FOR >992*@
+    <div class="container dm-sans pt-5 px-0" ng-controller="AniDexController" ng-init="loadGenres(); genre = 'isekai'; getLimit()">
+        <div class="carousel-container position-relative" >
+            <div class="swiper testSwiper-{{genre}} cx-test-swiper">
+                <h1 class="cx-title text-white">Test</h1>
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide" ng-repeat="anime in carouselSections[genre] track by anime.id">
+                        <a class="text-decoration-none" ng-href="/AniDex/DetailsPage?id={{anime.id}}">
+                            <div class="card text-white border-0 cx-anime-card">
+                                <img ng-src="{{anime.img || anime.poster}}" alt="{{anime.title}}" class="w-100 rounded-top-1" style="max-width: 170px; aspect-ratio: 3 / 3.7; object-fit: cover; object-position: bottom;">
+                                <div class="position-absolute top-0 end-0 m-2" ng-if="anime.is18Plus">
+                                    <span class="cx-adult-tag">18+</span>
+                                </div>
+                                <div class="m-2">
+                                    <h5 style="font-size: 0.75rem; font-weight: 900; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; line-height: 1.2em; min-height: calc(1.2em * 2);">
+                                        {{anime.title}}
+                                    </h5>
+                                    <p class="m-0" style="font-size: 0.625rem; font-weight: 500;">
+                                        {{anime.type}} | {{anime.episodes.eps || anime.episodes}} Eps
+                                    </p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="ctrl-swiper-prev-{{genre}} test-swiper-prev d-flex align-items-center justify-content-center text-white">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button type="button" class="ctrl-swiper-next-{{genre}} test-swiper-next d-flex align-items-center justify-content-center text-white">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+    @*====================================WORKING DO NOT DELETE====================================*@
+
+    <div class="bg-light container dm-sans pt-5 px-0 m-0 mx-auto" ng-controller="AniDexController" ng-init="loadGenres(); genre = 'isekai'; getLimit()">
+        <div class="carousel-container position-relative">
+            <div class="swiper testSwiper-{{genre}} cx-test-swiper">
+                <h1 class="cx-title text-white">Test</h1>
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide" ng-repeat="anime in carouselSections[genre] track by anime.id">
+                        <a class="text-decoration-none" ng-href="/AniDex/DetailsPage?id={{anime.id}}">
+                            <div class="card text-white border-0 cx-anime-card">
+                                <img ng-src="{{anime.img || anime.poster}}"
+                                     alt="{{anime.title}}"
+                                     class="w-100 h-100 rounded-top-1"
+                                     style="width: 100%; height: 100%; object-fit: cover; object-position: center;">
+                                <div class="position-absolute top-0 end-0 m-2" ng-if="anime.is18Plus">
+                                    <span class="cx-adult-tag">18+</span>
+                                </div>
+                                <div class="m-2">
+                                    <h5 style="font-size: 0.75rem; font-weight: 900; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; line-height: 1.2em; min-height: calc(1.2em * 2);">
+                                        {{anime.title}}
+                                    </h5>
+                                    <p class="m-0" style="font-size: 0.625rem; font-weight: 500;">
+                                        {{anime.type}} | {{anime.episodes.eps || anime.episodes}} Eps
+                                    </p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="ctrl-swiper-prev-{{genre}} test-swiper-prev d-flex align-items-center justify-content-center text-white">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button type="button" class="ctrl-swiper-next-{{genre}} test-swiper-next d-flex align-items-center justify-content-center text-white">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>

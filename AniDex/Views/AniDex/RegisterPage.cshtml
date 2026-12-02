@@ -1,0 +1,158 @@
+@{
+    Layout = "~/Views/Shared/_AnidexLayout.cshtml";
+}
+
+<div class="container my-5 dm-sans text-white" ng-init="kickLoggedIn()">
+    <section class="d-flex justify-content-center">
+        <div class="col-md-5 cx-anidex-color-transparent rounded-4 p-5">
+            <h3 class="fw-bold mb-3">
+                <i class="fa-solid fa-user-plus me-3"></i>Create an Account
+            </h3>
+            <p class="mb-4">
+                Already have an account?
+                <a href="@Url.Action("LoginPage", "AniDex")" class="text-white">Log in</a>
+            </p>
+
+            <form name="registerForm" ng-submit="getRegisterData()" novalidate>
+
+                <div class="mb-2" style="font-size: 0.75rem;">
+                    <span class="text-danger">*</span> indicates required fields
+                </div>
+
+                @*Username*@
+                <div class="mb-3">
+                    <div class="form-floating">
+                        <input type="text"
+                               class="form-control"
+                               name="username"
+                               placeholder="Username"
+                               ng-model="username"
+                               ng-pattern="usernameRegex"
+                               required>
+                        <label>Username<span class="text-danger">*</span></label>
+                        <div class="cx-validation-error" ng-show="registerForm.username.$touched || registerForm.username.$dirty">
+                            <span ng-show="!username || !isUsernameValid()">
+                                Username must be at least 2-16 characters and cannot start with a number, space, or special character.
+                            </span>
+                            <span ng-show="username && !isUsernameUnique()">
+                                This username is already taken.
+                            </span>
+                            <span ng-show="username && username.length > 16">
+                                Username must not exceed 16 characters.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                @*Email*@
+                <div class="mb-3">
+                    <div class="form-floating">
+                        <input type="email"
+                               class="form-control"
+                               name="email"
+                               placeholder="Email"
+                               ng-model="email"
+                               ng-pattern="emailRegex"
+                               required>
+                        <label>Email<span class="text-danger">*</span></label>
+                    </div>
+                    <div class="cx-validation-error" ng-show="registerForm.email.$touched || registerForm.email.$dirty">
+                        <span ng-show="!email || !isEmailValid()">
+                            Enter a valid email address (e.g., user@example.com, 254 characters maximum).
+                        </span>
+                        <span ng-show="email && !isEmailUnique()">
+                            This email is already registered.
+                        </span>
+                    </div>
+                </div>
+
+                @*Password*@
+                <div class="mb-3">
+                    <div class="form-floating position-relative">
+                        <input type="{{ showPassword ? 'text' : 'password' }}"
+                               class="form-control pe-5"
+                               name="password"
+                               placeholder="Password"
+                               ng-model="password"
+                               required>
+                        <label>Password<span class="text-danger">*</span></label>
+                        <button type="button"
+                                class="cx-password-toggle"
+                                ng-click="showPassword = !showPassword">
+                            <i class="fa-solid" ng-class="showPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+                        </button>
+                    </div>
+                    <div class="cx-validation-error" ng-show="registerForm.password.$touched || registerForm.password.$dirty">
+
+                        <span ng-if="!isPasswordLengthValid()">
+                            Password must be between 8 and 128 characters.
+                        </span>
+                        @*for spacing*@
+                        <span ng-if="!isPasswordLengthValid() && !isPasswordPatternValid()"><br></span>
+                        <span ng-if="!isPasswordPatternValid()">{{ passwordMessage }}</span>
+                    </div>
+                </div>
+
+
+                @*Confirm Password*@
+                <div class="mb-3">
+                    <div class="form-floating position-relative">
+                        <input type="{{ showConfirmPassword ? 'text' : 'password' }}"
+                               class="form-control pe-5"
+                               name="confirmPassword"
+                               placeholder="Confirm Password"
+                               ng-model="confirmPassword"
+                               required>
+                        <label>Confirm Password<span class="text-danger">*</span></label>
+                        <button type="button"
+                                class="cx-password-toggle"
+                                ng-click="showConfirmPassword = !showConfirmPassword">
+                            <i class="fa-solid" ng-class="showConfirmPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+                        </button>
+                    </div>
+                    <div class="cx-validation-error" ng-show="registerForm.confirmPassword.$touched || registerForm.confirmPassword.$dirty">
+                        <span ng-if="confirmPassword && !isPasswordMatch()">
+                            Passwords do not match.
+                        </span>
+                    </div>
+                </div>
+
+                <div class="text-center mb-2">
+                    <p ng-show="!registrationProgress" class="m-0 cx-validation-{{ registrationSuccess ? 'success' : 'error' }}">
+                        {{ registrationSuccess ? 'Registration successful!' : (registrationSuccess === false ? (usernameExists || emailExists ? 'Account already exists.' : 'Registration failed.') : '') }}
+                    </p>
+                </div>
+
+                <button class="btn btn-primary btn-lg w-100 fs-6 mt-2"
+                        type="submit"
+                        ng-disabled="!isFormValid() || registrationProgress">
+                    <span ng-if="!registrationProgress">Register Now</span>
+                    <span ng-if="registrationProgress">
+                        <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                    </span>
+                </button>
+
+            </form>
+        </div>
+    </section>
+
+    @*  ng-if="accountArray.length" *@
+    @*<table class="table table-bordered mt-4">
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Password</th>
+                <th>Confirm Password</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="user in accountArray">
+                <td>{{ user.Username }}</td>
+                <td>{{ user.Email }}</td>
+                <td>{{ user.Password }}</td>
+                <td>{{ user.ConfirmPassword }}</td>
+            </tr>
+        </tbody>
+    </table>*@
+</div>

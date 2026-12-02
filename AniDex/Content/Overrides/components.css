@@ -1,0 +1,350 @@
+﻿/*body.modal-open {
+    overflow: hidden !important;
+    padding-right: 0 !important;
+}
+*/
+
+/*=========================================================================*/
+/*Navbar*/
+/*=========================================================================*/
+
+.cx-account-button {
+    width: 130px;
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+    .cx-account-button:hover {
+        background-color: hsl(227, 58%, 50%) !important;
+    }
+
+.cx-login-button {
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.cx-logout-button {
+    all: unset;
+    padding: 8px 10px;
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+    .cx-login-button:hover,
+    .cx-logout-button:hover {
+        background-color: hsl(227, 58%, 50%) !important;
+    }
+
+.navbar-nav .nav-link {
+    transition: color 0.2s, text-shadow 0.1s;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #fff;
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.8)
+}
+
+.cx-navbar-item-active {
+    position: relative;
+    font-weight: 600;
+    color: #fff !important;
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+}
+
+/*Footer*/
+.cx-api-status-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+/*=========================================================================*/
+/*Card (NEW)*/
+/*=========================================================================*/
+.cx-new-anime-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    width: 170px;
+    background-color: hsla(0, 0%, 50%, 0.1);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(8px);
+}
+
+
+/*=========================================================================*/
+/*Card*/
+/*=========================================================================*/
+.card {
+    width: 166px;
+}
+
+.cx-anime-thumbnail {
+    width: 100%;
+    height: 234.5px;
+    object-fit: cover;
+    object-position: bottom center;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    transition: box-shadow 0.1s, transform 0.2s;
+}
+
+.cx-anime-thumbnail:hover {
+    box-shadow: 0 4px 16px rgba(255, 255, 255, 0.6);
+/*    transform: scale(1.01);*/
+}
+
+.cx-anime-thumbnail.cx-details-thumbnail {
+    width: 250px;
+    height: 353px;
+    object-fit: cover;
+    object-position: bottom center;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    transition: none;
+}
+
+.cx-anime-thumbnail.cx-details-thumbnail:hover {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    transform: none;
+}
+
+.cx-anime-thumbnail.cx-sidebar-thumbnail {
+    width: 98.11px;
+    height: 138.5px;
+    object-fit: cover;
+    object-position: bottom center;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    transition: box-shadow 0.1s, transform 0.2s;
+}
+
+.cx-anime-thumbnail.cx-sidebar-thumbnail:hover {
+    box-shadow: 0 4px 16px rgba(255, 255, 255, 0.6);
+    /*    transform: scale(1.01);*/
+}
+
+
+.cx-adult-tag {
+    background-color: rgba(200,0,0,0.7);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 0.8rem;
+}
+
+.cx-adult-tag-sidebar {
+    top: 0;
+    right: 28px;
+    position: absolute;
+    margin: 0.25rem;
+}
+
+/*=========================================================================*/
+/*Main Page*/
+/*=========================================================================*/
+.cx-carousel-btn {
+    position: absolute;
+    top: 45%;
+    transform: translateY(-50%);
+    background-color: hsl(227, 58%, 45%);
+    border: none;
+    color: white;
+    width: 25px;
+    height: 75px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 999;
+    transition: background-color 0.2s ease;
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.5);
+}
+
+.cx-carousel-btn-left {
+    left: -60px;
+}
+
+.cx-carousel-btn-left.cx-account {
+    left: -35px;
+}
+
+.cx-carousel-btn-right {
+    right: -60px;
+}
+
+.cx-carousel-btn-right.cx-account {
+    right: -35px;
+}
+
+.cx-carousel-btn:hover {
+    background-color: hsl(227, 58%, 50%)
+}
+
+.cx-carousel-arrow {
+    font-size: 20px;
+}
+
+/*=========================================================================*/
+/*Details Page*/
+/*=========================================================================*/
+.cx-button-watch-anidex {
+    background-color: rgb(33, 53, 125) !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+/*    transition: background-color 0.1s ease, color 0.1s ease, box-shadow 0.1s ease;*/
+}
+
+    .cx-button-watch-anidex:hover {
+        background-color: rgb(53, 85, 201) !important;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    }
+
+.cx-button-myanimelist {
+    background-color: rgb(46, 81, 162) !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+/*    transition: background-color 0.1s ease, color 0.1s ease, box-shadow 0.1s ease;*/
+}
+
+    .cx-button-myanimelist:hover {
+        background-color: rgb(66, 101, 202) !important;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    }
+
+.cx-button-list-fav {
+    background-color: hsl(45, 100%, 45%) !important; /* Original: rgb(255, 193, 7) */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    /* transition: background-color 0.1s ease, color 0.1s ease, box-shadow 0.1s ease;*/
+}
+
+    .cx-button-list-fav:hover {
+        background-color: hsl(45, 100%, 56%) !important; /* Original: rgb(255, 204, 34) */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    }
+
+.cx-button-list-watchlater {
+    background-color: hsl(208, 7%, 45%) !important; /* Original: rgb(108, 117, 125) */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    /* transition: background-color 0.1s ease, color 0.1s ease, box-shadow 0.1s ease;*/
+}
+
+    .cx-button-list-watchlater:hover {
+        background-color: hsl(208, 7%, 50%) !important; /* Original: rgb(128, 137, 145) */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    }
+
+.cx-mal-icon {
+    height: 20px;
+    width: 20px;
+    position: relative;
+    margin-right: 0.75rem;
+    top: -1px;
+}
+
+/*=========================================================================*/
+/*Watch Page*/
+/*=========================================================================*/
+.cx-episode-grid {
+    justify-content: flex-start;
+    max-width: 844px;
+}
+
+.cx-button-view-details {
+    background-color: rgb(33, 53, 125) !important;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+    .cx-button-view-details:hover {
+        background-color: rgb(53, 85, 201) !important;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    }
+
+
+
+.cx-watch-episode-button {
+    flex: 0 0 calc(10% - 8px); /* 10 buttons per row minus gap */
+    background-color: rgb(33, 53, 125) !important;
+    color: white !important;
+    border-radius: 5px;
+    font-size: 0.8rem !important;
+    text-align: center;
+    border: 1px solid transparent !important;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    padding: 6px 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.cx-watch-episode-button:hover {
+    background-color: rgb(53, 85, 201) !important;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+.cx-watch-episode-button.active {
+    background-color: rgb(53, 85, 201) !important;
+    color: white !important;
+    border: 1px solid white !important;
+    box-shadow: 0 0 8px rgba(53, 85, 201, 0.7);
+}
+
+.cx-prev-page-button,
+.cx-next-page-button {
+    background-color: rgb(33, 53, 125) !important;
+    color: white !important;
+    border-radius: 5px;
+    font-size: 0.7rem !important;
+    text-align: center;
+    height: 30.4px;
+    width: 25px;
+    border: 1px solid transparent !important;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.cx-prev-page-button:hover,
+.cx-next-page-button:hover {
+    background-color: rgb(53, 85, 201) !important;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+.cx-prev-page-button:active,
+.cx-next-page-button:active {
+    background-color: rgb(53, 85, 201) !important;
+    box-shadow: 0 0 8px rgba(53, 85, 201, 0.7);
+}
+
+
+/*=========================================================================*/
+/*Register Page*/
+/*=========================================================================*/
+
+.cx-password-toggle {
+    min-width: 36px;
+    position: absolute;
+    top: 1.75rem;
+    right: 0.75rem;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: rgb(110, 113, 116);
+    cursor: pointer;
+    z-index: 5;
+    padding: 0;
+}
+
+.cx-password-toggle:hover {
+    color: rgb(61, 63, 65);
+}
+
+.cx-password-toggle i {
+    font-size: 1.1rem;
+}
+
+/*=========================================================================*/
+/*Account Page*/
+/*=========================================================================*/
+
+

@@ -1,0 +1,93 @@
+﻿@{
+    Layout = "~/Views/Shared/_AnidexLayout.cshtml";
+}
+
+<div class="container my-5 dm-sans text-white" ng-init="fetchAnimeDetails(); loadDetails(); getFirstEpisode()">
+
+    <div class="d-flex flex-column justify-content-center align-items-center" style="min-height: 70vh;"ng-show="!animeDetails.title">
+        <div class="spinner-border text-light">
+        </div>
+        @*<p class="mt-3">Loading details...</p>*@
+    </div>
+
+    <div ng-show="animeDetails.title">
+        <h1 class="cx-title mb-2">
+            {{animeDetails.title}}<span class="fw-normal"> on AniDex</span>
+        </h1>
+
+        <div class="row cx-anidex-color-transparent p-4 py-5 h-100 rounded g-0">
+            <div class="col-3 cx-details d-flex flex-column align-items-center">
+                <img ng-src="{{animeDetails.poster}}" class="cx-anime-thumbnail cx-details-thumbnail" />
+
+                <div class="row g-2 mt-3 w-100 d-flex justify-content-center">
+                        <div class="col-10" ng-show="!listStatus.isFavorite">
+                            <a class="cx-button-list-fav btn p-2 rounded-1 text-white w-100 text-center" ng-click="addToList('favorite')">
+                                <i class="fa-regular fa-star me-3"></i>Favorite
+                            </a>
+                        </div>
+                        <div class="col-10" ng-show="currentUser.isLoggedIn && listStatus.isFavorite">
+                            <a class="cx-button-list-fav cx-button-list-remove btn p-2 rounded-1 text-white w-100 text-center" ng-click="removeFromList('favorite')">
+                                <i class="fa-solid fa-star me-3"></i>Added to Favorites
+                            </a>
+                        </div>
+
+                        <div class="col-10" ng-show="!listStatus.isWatchLater">
+                            <a class="cx-button-list-watchlater btn p-2 rounded-1 text-white w-100 text-center" ng-click="addToList('watchlater')">
+                                <i class="fa-solid fa-clock me-3"></i>Watch Later
+                            </a>
+                        </div>
+                        <div class="col-10" ng-show="currentUser.isLoggedIn && listStatus.isWatchLater">
+                            <a class="cx-button-list-watchlater cx-button-list- btn p-2 rounded-1 text-white w-100 text-center" ng-click="removeFromList('watchlater')">
+                                <i class="fa-solid fa-check me-3"></i>Added to Watch Later
+                            </a>
+                        </div>
+                </div>
+            </div>
+
+            <div class="col-9">
+                <p class="fs-5 fw-bold m-0">{{animeDetails.title}}</p>
+                <p class="fs-5 fw-normal fst-italic">{{animeDetails.alternativeTitle}}</p>
+
+                <hr />
+
+                <p class="fw-normal cx-anime-synopsis" ng-class="{'cx-anime-synopsis': !showFullSynopsis}">
+                    {{animeDetails.synopsis}}
+                </p>
+
+                @* Issue: if synopsis is less than 5 lines, button still appears, fix next time *@
+                @* Content>Overrides>typography.css>cx-anime-synopsis *@
+                @*<span class="fw-bold cx-pointer" ng-click="showFullSynopsis = !showFullSynopsis">
+                    {{ showFullSynopsis ? 'Less <' : 'More >' }}
+                </span>*@
+
+                <hr />
+
+                <p class="fw-normal m-0">
+                    <span class="fw-bold">Genre: </span>{{ animeDetails.genres.join(', ') }}
+                </p>
+                <p class="fw-normal m-0" ng-if="animeDetails.premiered">
+                    <span class="fw-bold">Premiered: </span>{{ animeDetails.premiered }}
+                </p>
+                <p class="fw-normal m-0">
+                    <span class="fw-bold">Status: </span>{{animeDetails.status}}
+                </p>
+
+                <div class="row gx-3 mt-3">
+                    <div class="col-auto">
+                        <a ng-click="navigateToWatchPage()" class="cx-button-watch-anidex btn p-2 px-4 rounded-5 text-white">
+                            <i class="fa-solid fa-play me-3"></i>Start Watching
+                        </a>
+                    </div>
+                    
+                    <div class="col-auto">
+                        <a href="{{animeDetails.malSearchUrl}}" target="_blank" class="cx-button-myanimelist btn p-2 px-4 rounded-5 text-white w-100">
+                            <img src="~/Content/Images/mal-logo.png" class="cx-mal-icon" />
+                            View on <span class="fw-bold">MyAnimeList</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,55 @@
+﻿.dm-sans {
+    font-family: "DM Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 750;
+    font-style: normal;
+}
+
+.cx-title {
+    font-size: 20px;
+    font-weight: 650;
+}
+
+.cx-anime-title {
+    font-size: 0.875rem;
+    font-weight: 800;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2em;
+    min-height: calc(1.2em * 2);
+}
+
+.cx-anime-subtitle {
+    font-size: 0.625rem;
+}
+
+.cx-text-white * {
+    color: #fff !important;
+}
+
+.cx-validation-success {
+    color: hsl(130, 70%, 55%);
+    font-size: 12px;
+}
+
+.cx-validation-error {
+    color: hsl(335, 70%, 55%);
+    font-size: 12px;
+}
+
+
+.cx-anime-synopsis {
+/*    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;*/
+    line-height: 1.5em;
+}
+
+.cx-pointer {
+    cursor: pointer;
+}

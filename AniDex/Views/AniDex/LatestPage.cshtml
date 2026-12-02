@@ -1,0 +1,108 @@
+﻿@{
+    ViewBag.Title = "Latest";
+    Layout = "~/Views/Shared/_AnidexLayout.cshtml";
+}
+
+<style>
+    /* New Card Design from MainPage */
+    .cx-new-anime-card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        width: 170px; /* Fixed width */
+        background-color: hsla(0, 0%, 50%, 0.1);
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+        backdrop-filter: blur(8px);
+        border-radius: var(--bs-border-radius-sm);
+        overflow: hidden;
+    }
+
+        .cx-new-anime-card:hover {
+            transform: scale(1.05);
+        }
+
+    .cx-new-card-img {
+        width: 100%;
+        max-width: 170px;
+        height: 220px; /* Fixed height */
+        object-fit: cover;
+        object-position: top;
+        -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+        mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+    }
+
+    .cx-new-title {
+        font-size: 0.75rem;
+        font-weight: 900;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        line-height: 1.2em;
+        min-height: calc(1.2em * 2);
+        color: white;
+        margin-bottom: 0.5rem;
+    }
+
+    .cx-new-subtitle {
+        font-size: 0.625rem;
+        font-weight: 500;
+        margin: 0;
+        color: white;
+    }
+</style>
+
+<div class="dm-sans cx-text-white" ng-init="page='expanded'; getLimit()">
+
+    <div class="container my-5">
+        <h1 class="cx-title">
+            Latest Releases
+        </h1>
+
+        <div class="cx-anime-container" ng-init="loadRecentlyAdded()">
+            <div class="d-flex flex-column justify-content-center align-items-center"
+                 style="min-height: 30vh;"
+                 ng-if="!carouselSections['recentlyAdded'] || !carouselSections['recentlyAdded'][0].title">
+                <div class="spinner-border text-light"></div>
+            </div>
+
+            <div class="row g-3 justify-content-center justify-content-lg-start" ng-if="carouselSections['recentlyAdded'] && carouselSections['recentlyAdded'].length">
+                <div class="col-auto"
+                     ng-repeat="anime in carouselSections['recentlyAdded'].slice(carouselStart['recentlyAdded'], carouselStart['recentlyAdded'] + pageLimit) track by anime.id">
+
+                    <a class="text-decoration-none" ng-href="/AniDex/DetailsPage?id={{anime.id}}">
+                        <div class="card text-white border-0 cx-new-anime-card">
+                            <img ng-src="{{anime.img || anime.poster}}" alt="{{anime.title}}" class="cx-new-card-img rounded-top-1">
+
+                            <div class="position-absolute top-0 end-0 m-2" ng-if="anime.is18Plus">
+                                <span class="cx-adult-tag">18+</span>
+                            </div>
+
+                            <div class="m-2">
+                                <h5 class="cx-new-title">
+                                    {{anime.title}}
+                                </h5>
+                                <p class="cx-new-subtitle">
+                                    {{anime.type}} | {{anime.episodes.eps}} Eps
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="pe-3">
+    <div class="d-flex justify-content-end" ng-if="carouselSections['recentlyAdded'] && carouselSections['recentlyAdded'].length">
+        <nav>
+            <ul class="pagination gap-2 justify-content-center cx-pagination">
+                <li class="page-item active "><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item"><a class="page-link" href="#"><span>></span></a></li>
+                <li class="page-item"><a class="page-link" href="#"><span>>></span></a></li>
+            </ul>
+        </nav>
+    </div>
+</div>

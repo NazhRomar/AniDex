@@ -1,0 +1,82 @@
+@{
+    Layout = "~/Views/Shared/_AnidexLayout.cshtml";
+}
+
+<div class="container my-5 dm-sans text-white" ng-init="kickLoggedIn()">
+    <section class="d-flex justify-content-center">
+        <div class="col-md-5 cx-anidex-color-transparent rounded-4 p-5">
+            <h3 class="fw-bold mb-3">
+                <i class="fa-solid fa-right-to-bracket me-3"></i>Log in
+            </h3>
+            <p class="mb-4">
+                Don't have an account?
+                <a href="@Url.Action("RegisterPage", "AniDex")" class="text-white">Sign up</a>
+            </p>
+
+            <form name="loginForm" ng-submit="login()" novalidate>
+
+                <div class="mb-2" style="font-size: 0.75rem;">
+                    <span class="text-danger">*</span> indicates required fields
+                </div>
+
+                @*Username*@
+                <div class="mb-3">
+                    <div class="form-floating">
+                        <input type="text"
+                               class="form-control"
+                               name="loginUsername"
+                               placeholder="Username"
+                               ng-model="loginUsername"
+                               required>
+                            <label>Username<span class="text-danger">*</span></label>
+                        </div>
+
+                        <div class="cx-validation-error" ng-show="loginForm.loginUsername.$touched && loginForm.loginUsername.$invalid">
+                            <span ng-show="loginForm.loginUsername.$error.required">
+                                Username is required.
+                            </span>
+                        </div>
+                    </div>
+
+                    @*Password*@
+                    <div class="mb-3">
+                        <div class="form-floating position-relative">
+                            <input type="{{ showPassword ? 'text' : 'password' }}"
+                                   class="form-control pe-5"
+                                   name="loginPassword"
+                                   placeholder="Password"
+                                   ng-model="loginPassword"
+                                   required>
+                            <label>Password<span class="text-danger">*</span></label>
+                            <button type="button"
+                                    class="cx-password-toggle"
+                                    ng-click="showPassword = !showPassword">
+                               
+                                <i class="fa-solid" ng-class="showPassword ? 'fa-eye-slash' : 'fa-eye'"></i> 
+                            </button>
+                        </div>
+                        <div class="cx-validation-error" ng-show="loginForm.loginPassword.$touched && loginForm.loginPassword.$invalid">
+                            <span ng-show="loginForm.loginPassword.$error.required">
+                                Password is required.
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="text-center mb-2">
+                        <p ng-show="loginError && !loginProgress" class="m-0 cx-validation-error">
+                            {{ loginErrorMessage }}
+                        </p>
+                    </div>
+
+                    <button class="btn btn-primary btn-lg w-100 fs-6 mt-2"
+                            type="submit"
+                            ng-disabled="loginForm.$invalid || loginProgress">
+                        <span ng-if="!loginProgress">Log in</span>
+                        <span ng-if="loginProgress">
+                            <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                        </span>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </div>

@@ -1,0 +1,307 @@
+﻿@{
+    ViewBag.Title = "AniDex";
+    Layout = "~/Views/Shared/_AnidexLayout.cshtml";
+}
+
+<style>
+    .cx-new-anime-card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        width: 170px;
+        background-color: hsla(0, 0%, 50%, 0.1);
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+        backdrop-filter: blur(8px);
+        border-radius: var(--bs-border-radius-sm);
+        overflow: hidden;
+    }
+
+        .cx-new-anime-card:hover {
+            transform: scale(1.05);
+        }
+
+    .cx-new-card-img {
+        width: 100%;
+        max-width: 170px;
+        height: 220px;
+        object-fit: cover;
+        object-position: top;
+        -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+        mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+    }
+
+    .cx-new-title {
+        font-size: 0.75rem;
+        font-weight: 900;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        line-height: 1.2em;
+        min-height: calc(1.2em * 2);
+        color: white;
+        margin-bottom: 0.5rem;
+    }
+
+    .cx-new-subtitle {
+        font-size: 0.625rem;
+        font-weight: 500;
+        margin: 0;
+        color: white;
+    }
+
+    .cx-new-anime-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: flex-start;
+    }
+
+    .cx-new-carousel-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: hsl(227, 58%, 45%);
+        border: none;
+        color: white;
+        width: 25px;
+        height: 75px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 999;
+        transition: background-color 0.2s ease;
+        box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.5);
+    }
+
+        .cx-new-carousel-btn:hover {
+            background-color: hsl(227, 58%, 50%);
+        }
+
+    .cx-new-carousel-btn-left {
+        left: -40px;
+    }
+
+    .cx-new-carousel-btn-right {
+        right: -40px;
+    }
+
+    @@media (max-width: 768px) {
+        .cx-new-carousel-btn-left {
+            left: -15px;
+        }
+
+        .cx-new-carousel-btn-right {
+            right: -15px;
+        }
+    }
+</style>
+
+<div class="dm-sans cx-text-white" ng-init="page='home'; getLimit()" ng-controller="AniDexController">
+
+    @* Future implementation for spotlight carousel*@
+    <div ng-init="loadSpotlight()"></div>
+
+    @* Seasonal/Static from object *@
+    <div class="container my-5">
+        <h1 class="cx-title">
+            <a href="@Url.Action("SeasonalPage", "AniDex")" class="text-decoration-none">Seasonal - Summer 2025 ></a>
+        </h1>
+
+        <div class="cx-anime-container">
+            <button class="cx-new-carousel-btn cx-new-carousel-btn-left" type="button" ng-click="prevCarouselItem('seasonal')">
+                <span class="cx-scroll-arrow"><</span>
+            </button>
+
+            <button class="cx-new-carousel-btn cx-new-carousel-btn-right" type="button" ng-click="nextCarouselItem('seasonal')">
+                <span class="cx-scroll-arrow">›</span>
+            </button>
+
+            <div class="row g-3 justify-content-center justify-content-lg-between">
+                <div class="col-auto" ng-repeat="anime in seasonal.slice(carouselStart['seasonal'], carouselStart['seasonal'] + pageLimit)">
+                    <a class="text-decoration-none" ng-href="{{anime.link}}">
+                        <div class="card text-white border-0 cx-new-anime-card">
+                            <img ng-src="{{anime.img}}" alt="{{anime.title}}" class="cx-new-card-img rounded-top-1">
+
+                            <div class="position-absolute top-0 end-0 m-2" ng-if="anime.is18Plus">
+                                <span class="cx-adult-tag">18+</span>
+                            </div>
+
+                            <div class="m-2">
+                                <h5 class="cx-new-title">
+                                    {{anime.title}}
+                                </h5>
+                                <p class="cx-new-subtitle">
+                                    {{anime.type}} | {{anime.episodes}} Eps
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* Most Popular/Trending/Top Anime, API Based *@
+    <div class="container dm-sans text-white" ng-init="loadMostPopular()">
+        <div class="my-5">
+            <h1 class="cx-title">
+                <a href="@Url.Action("TopPage", "AniDex")" class="text-decoration-none">Top Anime ></a>
+            </h1>
+
+            <div class="cx-anime-container">
+                <div class="d-flex flex-column justify-content-center align-items-center"
+                     style="min-height: 30vh;"
+                     ng-if="!carouselSections['mostPopular'] || !carouselSections['mostPopular'][0].title">
+                    <div class="spinner-border text-light"></div>
+                </div>
+
+                <button class="cx-new-carousel-btn cx-new-carousel-btn-left" type="button"
+                        ng-click="prevCarouselItem('mostPopular')"
+                        ng-if="carouselSections['mostPopular'] && carouselSections['mostPopular'].length">
+                    <span class="cx-scroll-arrow"><</span>
+                </button>
+
+                <button class="cx-new-carousel-btn cx-new-carousel-btn-right" type="button"
+                        ng-click="nextCarouselItem('mostPopular')"
+                        ng-if="carouselSections['mostPopular'] && carouselSections['mostPopular'].length">
+                    <span class="cx-scroll-arrow">›</span>
+                </button>
+
+                <div class="row g-3 justify-content-center justify-content-lg-between"
+                     ng-if="carouselSections['mostPopular'] && carouselSections['mostPopular'].length">
+                    <div class="col-auto"
+                         ng-repeat="anime in carouselSections['mostPopular'].slice(carouselStart['mostPopular'], carouselStart['mostPopular'] + pageLimit) track by anime.id">
+                        <a class="text-decoration-none" ng-href="/AniDex/DetailsPage?id={{anime.id}}">
+                            <div class="card text-white border-0 cx-new-anime-card">
+                                <img ng-src="{{anime.img || anime.poster}}" alt="{{anime.title}}" class="cx-new-card-img rounded-top-1">
+
+                                <div class="position-absolute top-0 end-0 m-2" ng-if="anime.is18Plus">
+                                    <span class="cx-adult-tag">18+</span>
+                                </div>
+
+                                <div class="m-2">
+                                    <h5 class="cx-new-title">
+                                        {{anime.title}}
+                                    </h5>
+                                    <p class="cx-new-subtitle">
+                                        {{anime.type}} | {{anime.episodes.eps}} Eps
+                                    </p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* Recently Added/Latest, API Based *@
+    <div class="container my-5 dm-sans text-white" ng-init="loadRecentlyAdded()">
+        <h1 class="cx-title">
+            <a href="@Url.Action("LatestPage", "AniDex")" class="text-decoration-none">Latest Releases ></a>
+        </h1>
+
+        <div class="cx-anime-container">
+            <div class="d-flex flex-column justify-content-center align-items-center"
+                 style="min-height: 30vh;"
+                 ng-if="!carouselSections['recentlyAdded'] || !carouselSections['recentlyAdded'][0].title">
+                <div class="spinner-border text-light"></div>
+            </div>
+
+            <button class="cx-new-carousel-btn cx-new-carousel-btn-left" type="button"
+                    ng-click="prevCarouselItem('recentlyAdded')"
+                    ng-if="carouselSections['recentlyAdded'] && carouselSections['recentlyAdded'].length">
+                <span class="cx-scroll-arrow"><</span>
+            </button>
+
+            <button class="cx-new-carousel-btn cx-new-carousel-btn-right" type="button"
+                    ng-click="nextCarouselItem('recentlyAdded')"
+                    ng-if="carouselSections['recentlyAdded'] && carouselSections['recentlyAdded'].length">
+                <span class="cx-scroll-arrow">›</span>
+            </button>
+
+            <div class="row g-3 justify-content-center justify-content-lg-between"
+                 ng-if="carouselSections['recentlyAdded'] && carouselSections['recentlyAdded'].length">
+                <div class="col-auto"
+                     ng-repeat="anime in carouselSections['recentlyAdded'].slice(carouselStart['recentlyAdded'], carouselStart['recentlyAdded'] + pageLimit) track by anime.id">
+                    <a class="text-decoration-none" ng-href="/AniDex/DetailsPage?id={{anime.id}}">
+                        <div class="card text-white border-0 cx-new-anime-card">
+                            <img ng-src="{{anime.img || anime.poster}}" alt="{{anime.title}}" class="cx-new-card-img rounded-top-1">
+
+                            <div class="position-absolute top-0 end-0 m-2" ng-if="anime.is18Plus">
+                                <span class="cx-adult-tag">18+</span>
+                            </div>
+
+                            <div class="m-2">
+                                <h5 class="cx-new-title">
+                                    {{anime.title}}
+                                </h5>
+                                <p class="cx-new-subtitle">
+                                    {{anime.type}} | {{anime.episodes.eps}} Eps
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <hr>
+    </div>
+
+    @* Different Genres, API Based *@
+    <div class="container dm-sans text-white" ng-init="loadGenres()">
+        <div class="my-5" ng-repeat="genre in genres">
+            <h1 class="cx-title text-capitalize">{{genre}}</h1>
+
+            <div class="cx-anime-container position-relative">
+                <div class="d-flex flex-column justify-content-center align-items-center"
+                     style="min-height: 30vh;"
+                     ng-if="!carouselSections[genre] || !carouselSections[genre][0].title">
+                    <div class="spinner-border text-light"></div>
+                </div>
+
+                <button class="cx-new-carousel-btn cx-new-carousel-btn-left" type="button"
+                        ng-click="prevCarouselItem(genre)"
+                        ng-if="carouselSections[genre] && carouselSections[genre].length">
+                    <span class="cx-scroll-arrow"><</span>
+                </button>
+
+                <button class="cx-new-carousel-btn cx-new-carousel-btn-right" type="button"
+                        ng-click="nextCarouselItem(genre)"
+                        ng-if="carouselSections[genre] && carouselSections[genre].length">
+                    <span class="cx-scroll-arrow">›</span>
+                </button>
+
+                <div class="row g-3 justify-content-center justify-content-lg-between"
+                     ng-if="carouselSections[genre] && carouselSections[genre].length">
+                    <div class="col-auto"
+                         ng-repeat="anime in carouselSections[genre].slice(carouselStart[genre], carouselStart[genre] + pageLimit) track by anime.id">
+                        <a class="text-decoration-none" ng-href="/AniDex/DetailsPage?id={{anime.id}}">
+                            <div class="card text-white border-0 cx-new-anime-card">
+                                <img ng-src="{{anime.img || anime.poster}}" alt="{{anime.title}}" class="cx-new-card-img rounded-top-1">
+
+                                <div class="position-absolute top-0 end-0 m-2" ng-if="anime.is18Plus">
+                                    <span class="cx-adult-tag">18+</span>
+                                </div>
+
+                                <div class="m-2">
+                                    <h5 class="cx-new-title">
+                                        {{anime.title}}
+                                    </h5>
+                                    <p class="cx-new-subtitle">
+                                        {{anime.type}} | {{anime.episodes.eps || anime.episodes}} Eps
+                                    </p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

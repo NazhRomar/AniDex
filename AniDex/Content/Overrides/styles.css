@@ -1,0 +1,62 @@
+﻿/*Need to make lipat other css files and remove this*/
+
+/* Global */
+html {
+    background-image: url("/Content/Images/AniDex-background.png");
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+/*    scrollbar-gutter: stable !important;*/
+}
+
+body.modal-open {
+    overflow: hidden auto !important;
+    padding-right: 0 !important;
+}
+
+body {
+    background: inherit;
+}
+
+/* Layout */
+.cx-search-bar {
+    width: 500px;
+}
+
+
+/* Pagination */
+.cx-pagination .page-link {
+    background-color: rgb(33, 53, 125);
+    color: white;
+    border: none;
+    margin: 0 4px;
+    border-radius: 5px !important;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.75rem;
+}
+
+.cx-pagination .page-link:hover {
+    background-color: #2563eb; /* maybe adjust later idk wag na */
+    color: white;
+}
+
+.cx-pagination .page-item.active .page-link {
+    background-color: #2563eb;
+    color: white;
+}
+
+/* Thumbnail */
+.cx-card-sidebar .cx-anime-thumbnail {
+    width: 80%;
+    height: auto;
+}
+
+.cx-details .cx-anime-thumbnail {
+    width: 90%;
+    height: auto;
+}

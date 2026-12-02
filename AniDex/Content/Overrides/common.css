@@ -1,0 +1,25 @@
+﻿.cx-anidex-color {
+    background-color: rgb(33, 53, 125);
+}
+/*remove above when refactored*/
+
+.cx-header {
+    background-color: hsla(227, 58%, 31%, 0.85);
+    backdrop-filter: blur(5px);
+}
+
+.cx-anidex-primary {
+    background-color: hsl(227, 58%, 31%) !important;
+}
+
+.cx-anidex-secondary {
+    background-color: hsl(227, 58%, 45%); 
+}
+
+.cx-anidex-color-transparent {
+    background-color: rgba(33, 53, 125, 0.7);
+}
+
+.cx-anime-container {
+    position: relative;
+}

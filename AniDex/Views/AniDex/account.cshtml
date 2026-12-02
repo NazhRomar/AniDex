@@ -1,0 +1,530 @@
+﻿@{
+    ViewBag.Title = "AniDex | " + Session["Username"];
+    Layout = "~/Views/Shared/_AnidexLayout.cshtml";
+}
+
+<style>
+    /* New Card Design from MainPage */
+    .cx-new-anime-card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        width: 170px; /* Fixed width */
+        background-color: hsla(0, 0%, 50%, 0.1);
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+        backdrop-filter: blur(8px);
+        border-radius: var(--bs-border-radius-sm);
+        overflow: hidden;
+    }
+
+        .cx-new-anime-card:hover {
+            transform: scale(1.05);
+        }
+
+    .cx-new-card-img {
+        width: 100%;
+        max-width: 170px;
+        height: 220px; /* Fixed height */
+        object-fit: cover;
+        object-position: top;
+        -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+        mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+    }
+
+    .cx-new-title {
+        font-size: 0.75rem;
+        font-weight: 900;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        line-height: 1.2em;
+        min-height: calc(1.2em * 2);
+        color: white;
+        margin-bottom: 0.5rem;
+    }
+
+    .cx-new-subtitle {
+        font-size: 0.625rem;
+        font-weight: 500;
+        margin: 0;
+        color: white;
+    }
+
+    /* New Carousel Button Styles */
+    .cx-new-carousel-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: hsl(227, 58%, 45%);
+        border: none;
+        color: white;
+        width: 25px;
+        height: 75px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 999;
+        transition: background-color 0.2s ease;
+        box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.5);
+    }
+
+        .cx-new-carousel-btn:hover {
+            background-color: hsl(227, 58%, 50%);
+        }
+
+    .cx-new-carousel-btn-left {
+        left: -40px;
+    }
+
+    .cx-new-carousel-btn-right {
+        right: -40px;
+    }
+
+    /* Container Logic:
+       1. width: 100% -> Take up available space.
+       2. max-width: 1130px -> Restrict width to approx 6 cards + gaps.
+          This prevents buttons from being too far on wide screens.
+       3. margin: 0 auto -> Center this 1130px block on the page.
+    */
+    .cx-account-list-container {
+        width: 100%;
+        max-width: 1130px;
+        margin: 0 auto;
+    }
+
+    @@media (max-width: 768px) {
+        .cx-new-carousel-btn-left {
+            left: -15px;
+        }
+
+        .cx-new-carousel-btn-right {
+            right: -15px;
+        }
+
+        .cx-account-list-container {
+            width: 100%;
+        }
+    }
+
+
+    /* Tabs */
+    .cx-nav-tabs .nav-link {
+        background-color: hsla(227, 58%, 31%, 0.3);
+        border-radius: 0.375rem 0.375rem 0 0;
+        margin-right: 5px;
+        padding: 0.75rem 1.25rem;
+        color: hsla(217, 0%, 100%, 0.5)
+    }
+
+        .cx-nav-tabs .nav-link.active {
+            background-color: hsla(227, 58%, 31%, 0.7);
+            color: hsla(217, 0%, 100%, 1.0)
+        }
+
+    /* Avatar */
+    .cx-avatar-placeholder {
+        width: 150px;
+        height: 150px;
+        background-color: #495057;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: #adb5bd;
+        margin-bottom: 1rem;
+        position: relative;
+    }
+
+        .cx-avatar-placeholder .cx-avatar-edit {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background-color: #007bff;
+            color: white;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+    /* Form Controls */
+    .cx-form-control {
+        background-color: #212529;
+        border: 1px solid #495057;
+        color: #ffffff;
+        border-radius: 0.375rem;
+    }
+
+        .cx-form-control:focus {
+            background-color: #212529;
+            border-color: #ffffff;
+            color: #ffffff;
+            box-shadow: none;
+        }
+
+        .cx-form-control[readonly] {
+            background-color: #343a40;
+            opacity: 0.7;
+        }
+
+    .cx-button-update {
+        background-color: hsl(227, 58%, 45%);
+    }
+
+        .cx-button-update:hover {
+            background-color: hsl(227, 58%, 50%);
+        }
+
+    .cx-button-delete-acc {
+        background-color: hsl(0, 100%, 60%);
+    }
+
+        .cx-button-delete-acc:hover {
+            background-color: hsl(0, 100%, 65%);
+        }
+
+    /* List styles */
+    .cx-list-item {
+        position: relative;
+    }
+
+        .cx-list-item .cx-remove-btn {
+            position: absolute;
+            top: 0.5rem;
+            left: 0.5rem;
+            background-color: rgba(220, 53, 69, 0.9);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            line-height: 1;
+            opacity: 0;
+            transition: opacity 0.2s ease-in-out;
+            z-index: 10;
+        }
+
+        .cx-list-item:hover .cx-remove-btn {
+            opacity: 1;
+        }
+
+    /* Modal styles */
+    .cx-modal-backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(0, 0, 0, 0.7);
+        z-index: 1040;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .cx-modal-content {
+        background-color: #212529;
+        border: 1px solid #495057;
+        border-radius: 0.375rem;
+        padding: 2rem;
+        color: #ffffff;
+        width: 90%;
+        max-width: 500px;
+    }
+
+    .cx-modal-header {
+        border-bottom: 1px solid #495057;
+        padding-bottom: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .cx-modal-title {
+        font-size: 1.5rem;
+        font-weight: 500;
+    }
+
+    .cx-modal-body {
+        margin-bottom: 1.5rem;
+    }
+
+    .cx-modal-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.5rem;
+    }
+</style>
+
+<div class="container my-5 dm-sans text-white" ng-init="page='account'; kickLoggedOut(); initAccountPage()">
+
+    <div class="d-flex flex-column justify-content-center align-items-center" style="min-height: 70vh;" ng-show="loadingDetails">
+        <div class="spinner-border text-light"></div>
+    </div>
+
+    <div ng-show="!loadingDetails">
+        @*Tabs*@
+        <ul class="nav cx-nav-tabs" id="accountTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" ng-class="{ 'active': activeTab === 'account' }" ng-click="setActiveTab('account')" type="button">
+                    <i class="fa-solid fa-user me-3"></i>Account
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" ng-class="{ 'active': activeTab === 'lists' }" ng-click="setActiveTab('lists')" type="button">
+                    <i class="fa-solid fa-list-ul me-3"></i> My Lists
+                </button>
+            </li>
+        </ul>
+
+        <div class=" cx-anidex-color-transparent p-4 rounded-bottom rounded-end">
+            @*Account Tab*@
+            <div ng-show="activeTab === 'account'">
+                <div class="row">
+                    <div class="col-3 text-center d-flex flex-column align-items-center">
+                        <div class="cx-avatar-placeholder" ng-click="openPfpModal()" style="cursor: pointer;" title="Change Profile Picture">
+                            <img ng-src="{{userDetails.imagePath}}"
+                                 alt="{{userDetails.username}}"
+                                 style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" />
+                            <div class="cx-avatar-edit" style="cursor: pointer; opacity: 1; background-color: #007bff;">
+                                <i class="fa-solid fa-pencil"></i>
+                            </div>
+                        </div>
+
+                        <h4 class="mb-0">{{ userDetails.username }}</h4>
+                    </div>
+                    <div class="col-9">
+                        <h5 class="mb-4 fw-bold">Account Settings</h5>
+
+                        @*Change Username*@
+                        <form name="usernameForm" ng-submit="updateUsername()">
+                            <div class="mb-2">
+                                <label for="username" class="fw-semibold">Username</label>
+
+                                <div class="input-group">
+                                    <input type="text" class="form-control cx-form-control" id="username"
+                                           ng-model="newUsername"
+                                           ng-pattern="usernameRegex"
+                                           required>
+
+                                    <button class="btn cx-button-update text-white" type="submit" ng-disabled="usernameForm.$invalid || newUsername === userDetails.username || updateInProgress">
+                                        <span ng-show="!updateInProgress">Update</span>
+                                        <span ng-show="updateInProgress" class="spinner-border spinner-border-sm"></span>
+                                    </button>
+                                </div>
+                                <div ng-show="usernameForm.username.$error.pattern" class="text-danger small mt-1">
+                                    Username must be 2-16 characters, start with a letter, and contain only letters and numbers.
+                                </div>
+
+                                <div ng-show="usernameUpdateResult.message" class="mt-1 small"
+                                     ng-class="{'text-success': usernameUpdateResult.success, 'text-danger': !usernameUpdateResult.success}">
+                                    {{ usernameUpdateResult.message }}
+                                </div>
+                            </div>
+                        </form>
+
+                        @*Email*@
+                        <div class="mb-2">
+                            <label for="email" class="fw-semibold">Email</label>
+                            <input type="email" class="form-control cx-form-control" id="email" ng-value="userDetails.email" readonly disabled>
+                        </div>
+
+                        @*Account*@
+                        <div class="mt-5">
+                            <label class="fw-semibold text-danger">Delete Account</label>
+
+                            <div class="p-3 border border-danger rounded">
+                                <p class="mb-2">
+                                    Deleting your account is permanent and will archive all your data.
+                                    This action cannot be undone.
+                                </p>
+                                <button class="btn cx-button-delete-acc text-white" ng-click="deleteAccount()">Delete My Account</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div ng-show="activeTab === 'lists'">
+                <h1 class="cx-title" style="margin-left: 60px">Favorites</h1>
+
+                <div ng-show="(!carouselSections['favorite'] || !carouselSections['favorite'].length) && !loadingFavorites" class="mb-4 fw-normal">You haven't added any favorites yet.</div>
+
+                <div ng-show="loadingFavorites" class="d-flex justify-content-center mb-4">
+                    <div class="spinner-border text-light"></div>
+                </div>
+
+                <div class="cx-anime-container cx-account-list-container mb-3" ng-show="carouselSections['favorite'].length > 0">
+                    <button class="cx-new-carousel-btn cx-new-carousel-btn-left" type="button" ng-click="prevCarouselItem('favorite')" ng-if="carouselSections['favorite'].length > pageLimit">
+                        <span class="cx-scroll-arrow"><</span>
+                    </button>
+
+                    <button class="cx-new-carousel-btn cx-new-carousel-btn-right" type="button" ng-click="nextCarouselItem('favorite')" ng-if="carouselSections['favorite'].length > pageLimit">
+                        <span class="cx-scroll-arrow">›</span>
+                    </button>
+
+                    <div class="row g-3 justify-content-start">
+                        <div class="col-auto position-relative cx-list-item" ng-repeat="anime in carouselSections['favorite'].slice(carouselStart['favorite'], carouselStart['favorite'] + pageLimit) track by anime.listID">
+                            <a ng-href="/AniDex/DetailsPage?id={{anime.animeID}}" class="text-white text-decoration-none">
+                                <div class="card text-white border-0 cx-new-anime-card">
+                                    <img ng-src="{{anime.animePoster}}" alt="{{anime.animeTitle}}" class="cx-new-card-img rounded-top-1">
+
+                                    <div class="m-2">
+                                        <h5 class="cx-new-title">
+                                            {{anime.animeTitle}}
+                                        </h5>
+                                        <p class="cx-new-subtitle">
+                                            {{anime.animeType}}
+                                        </p>
+                                    </div>
+                                </div>
+                            </a>
+                            <button class="cx-remove-btn" title="Remove from Favorites" ng-click="removeFromListOnAccountPage(anime.animeID, 'favorite')">&times;</button>
+                        </div>
+                    </div>
+                </div>
+
+                <h1 class="cx-title" style="margin-left: 60px">Watch Later</h1>
+
+                <div ng-show="(!carouselSections['watchlater'] || !carouselSections['watchlater'].length) && !loadingWatchLater" class="mb-4 fw-normal">Your watch later list is empty.</div>
+
+                <div ng-show="loadingWatchLater" class="d-flex justify-content-center mb-4">
+                    <div class="spinner-border text-light"></div>
+                </div>
+
+                <div class="cx-anime-container cx-account-list-container mb-3" ng-show="carouselSections['watchlater'].length > 0">
+                    <button class="cx-new-carousel-btn cx-new-carousel-btn-left" type="button" ng-click="prevCarouselItem('watchlater')" ng-if="carouselSections['watchlater'].length > pageLimit">
+                        <span class="cx-scroll-arrow"><</span>
+                    </button>
+
+                    <button class="cx-new-carousel-btn cx-new-carousel-btn-right" type="button" ng-click="nextCarouselItem('watchlater')" ng-if="carouselSections['watchlater'].length > pageLimit">
+                        <span class="cx-scroll-arrow">›</span>
+                    </button>
+
+                    <div class="row g-3 justify-content-start">
+                        <div class="col-auto position-relative cx-list-item" ng-repeat="anime in carouselSections['watchlater'].slice(carouselStart['watchlater'], carouselStart['watchlater'] + pageLimit) track by anime.listID">
+                            <a ng-href="/AniDex/DetailsPage?id={{anime.animeID}}" class="text-white text-decoration-none">
+                                <div class="card text-white border-0 cx-new-anime-card">
+                                    <img ng-src="{{anime.animePoster}}" alt="{{anime.animeTitle}}" class="cx-new-card-img rounded-top-1">
+                                    <div class="m-2">
+                                        <h5 class="cx-new-title">
+                                            {{anime.animeTitle}}
+                                        </h5>
+                                        <p class="cx-new-subtitle">
+                                            {{anime.animeType}}
+                                        </p>
+                                    </div>
+                                </div>
+                            </a>
+                            <button class="cx-remove-btn" title="Remove from Watch Later" ng-click="removeFromListOnAccountPage(anime.animeID, 'watchlater')">&times;</button>
+                        </div>
+                    </div>
+                </div>
+
+                <h1 class="cx-title" style="margin-left: 60px">Watch History</h1>
+
+                <div ng-show="(!carouselSections['history'] || !carouselSections['history'].length) && !loadingHistory" class="mb-4 fw-normal">You have no watch history.</div>
+
+                <div ng-show="loadingHistory" class="d-flex justify-content-center mb-4">
+                    <div class="spinner-border text-light"></div>
+                </div>
+
+                <div class="cx-anime-container cx-account-list-container" ng-show="carouselSections['history'].length > 0">
+                    <button class="cx-new-carousel-btn cx-new-carousel-btn-left" type="button" ng-click="prevCarouselItem('history')" ng-if="carouselSections['history'].length > pageLimit">
+                        <span class="cx-scroll-arrow"><</span>
+                    </button>
+
+                    <button class="cx-new-carousel-btn cx-new-carousel-btn-right" type="button" ng-click="nextCarouselItem('history')" ng-if="carouselSections['history'].length > pageLimit">
+                        <span class="cx-scroll-arrow">›</span>
+                    </button>
+
+                    <div class="row g-3 justify-content-start">
+                        <div class="col-auto position-relative cx-list-item" ng-repeat="item in carouselSections['history'].slice(carouselStart['history'], carouselStart['history'] + pageLimit) track by item.historyID">
+                            <a ng-href="/AniDex/WatchPage?id={{item.animeID}}&ep={{item.episodeID}}" class="text-white text-decoration-none">
+                                <div class="card text-white border-0 cx-new-anime-card">
+                                    <img ng-src="{{item.animePoster}}" alt="{{item.animeTitle}}" class="cx-new-card-img rounded-top-1">
+                                    <div class="m-2">
+                                        <h5 class="cx-new-title">
+                                            {{item.animeTitle}}
+                                        </h5>
+                                    </div>
+                                </div>
+                            </a>
+                            <button class="cx-remove-btn" title="Remove from History" ng-click="archiveHistoryItem(item.historyID)">&times;</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    @*Delete Modal*@
+    <div class="cx-modal-backdrop" ng-show="showDeleteModal">
+        <div class="cx-modal-content">
+            <div class="cx-modal-header">
+                <h5 class="cx-modal-title">Delete Account</h5>
+            </div>
+            <div class="cx-modal-body">
+                <p>Are you absolutely sure you want to delete your account?</p>
+                <p class="text-danger">
+                    This action is permanent and cannot be undone.
+                    All your lists and history will be archived.
+                </p>
+            </div>
+            <div class="cx-modal-footer">
+                <button class="btn btn-secondary" ng-click="showDeleteModal = false">Cancel</button>
+                <button class="btn cx-button-delete-acc text-white" ng-click="confirmDeleteAccount()" ng-disabled="deleteInProgress">
+                    <span ng-show="!deleteInProgress">Delete Account</span>
+                    <span ng-show="deleteInProgress" class="spinner-border spinner-border-sm"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    @*Profile Picture Modal*@
+    <div class="cx-modal-backdrop" ng-show="showPfpModal">
+        <div class="cx-modal-content" style="max-width: 600px;">
+            <div class="cx-modal-header">
+                <h5 class="cx-modal-title">Choose Profile Picture</h5>
+            </div>
+            <div class="cx-modal-body">
+                <p ng-show="!userImages.length">No images found.</p>
+                <div class="d-flex flex-wrap" style="gap: 10px; max-height: 400px; overflow-y: auto;">
+                    <div ng-repeat="image in userImages"
+                         ng-click="selectImage(image.imageID)"
+                         style="cursor: pointer; padding: 5px; border-radius: 8px; border: 3px solid;"
+                         ng-class="{'border-primary': selectedImageId === image.imageID, 'border-transparent': selectedImageId !== image.imageID}">
+                        <img ng-src="{{image.imagePath + image.imageName}}"
+                             alt="{{image.imageName}}"
+                             style="width: 100px; height: 100px; object-fit: cover; border-radius: 50%;" />
+                    </div>
+                </div>
+
+                <div ng-show="pfpUpdateResult.message" class="mt-3 small"
+                     ng-class="{'text-success': pfpUpdateResult.success, 'text-danger': !pfpUpdateResult.success}">
+                    {{ pfpUpdateResult.message }}
+                </div>
+            </div>
+            <div class="cx-modal-footer">
+                <button class="btn btn-secondary" ng-click="closePfpModal()">Cancel</button>
+                <button class="btn btn-primary" ng-click="selectImage(1)">Set to Default</button>
+                <button class="btn cx-button-update text-white"
+                        ng-click="saveUserImage()"
+                        ng-disabled="pfpUpdateInProgress || selectedImageId === userDetails.imageID">
+                    <span ng-show="!pfpUpdateInProgress">Save Changes</span>
+                    <span ng-show="pfpUpdateInProgress" class="spinner-border spinner-border-sm"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+</div>
